@@ -27,6 +27,9 @@ Add your changes here. Each entry should be one line and reference the affected 
 - (jims-api) correct 401 response format.
 -->
 
+### Fixed
+- (apps/vedana, apps/stell) `docker-compose.yml`: Postgres data is now kept on the `postgres_data` volume and survives `docker compose down`; previously `PGDATA` sat on an anonymous volume that was replaced on every container re-creation (#51).
+
 ---
 
 > **Note on history.** Releases prior to the first public tag (planned: `v0.1.0`) used an internal calver-style versioning in `apps/vedana/CHANGELOG.md` (`# 2025.11.25-dev.26`, etc.). That history is preserved in [`apps/vedana/CHANGELOG.md`](apps/vedana/CHANGELOG.md) for reference but is not migrated entry-by-entry into this file. Once the first public version is tagged, all subsequent changes will be tracked here in Keep a Changelog form.
