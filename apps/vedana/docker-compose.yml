@@ -98,10 +98,15 @@ services:
     image: pgvector/pgvector:pg15
     environment:
       POSTGRES_PASSWORD: postgres
+      # Keep the cluster in a subdirectory of the volume: the image declares
+      # VOLUME /var/lib/postgresql/data, so mounting anywhere else leaves PGDATA
+      # on a fresh anonymous volume, and a volume created by the old mount is
+      # not empty, which initdb refuses.
+      PGDATA: /var/lib/postgresql/data/pgdata
     ports:
       - "5432:5432"
     volumes:
-      - postgres_data:/var/lib/postgresql
+      - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 10s
