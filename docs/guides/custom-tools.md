@@ -56,7 +56,7 @@ class FxArgs(BaseModel):
 async def fx_fn(args: FxArgs) -> str:
     async with httpx.AsyncClient(timeout=5) as client:
         resp = await client.get(
-            "https://api.exchangerate.host/convert",
+            "https://allratestoday.com/api/compat/exchangerate-host/convert",
             params={"from": args.from_currency, "to": args.to_currency, "amount": args.amount},
         )
         if resp.status_code != 200:
